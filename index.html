@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
 <style>
 /* Layout: moldura floral, cabeçalho, Lóregon + balão, cartões em coluna (2 colunas no desktop), 6 abas. Visual claro fixo, como nos exemplos. */
-:root{--bg:#f4ebf8;--bg2:#e9e6f8;--card:#fbf8fe;--fg:#2e1a4d;--mut:#66548a;--ac:#8a5fbd;--line:#c9aee6;--soft:#e8daf6}
+:root{--bg:#cbb2e8;--bg2:#a993d4;--card:#eee3fa;--fg:#24103f;--mut:#4d3872;--ac:#6a3ba6;--line:#8d63c2;--soft:#d3bbf0}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:linear-gradient(170deg,var(--bg),var(--bg2)) fixed;color:var(--fg);font:16px/1.4 Figtree,system-ui,sans-serif;padding-bottom:104px}
 body.night{background:linear-gradient(180deg,#2a2150,#4b3578 55%,#9a78bd) fixed}
@@ -28,18 +28,17 @@ h1{margin:0;font-size:clamp(1.3rem,5.8vw,2.1rem);font-weight:800;flex:1;min-widt
 h2{margin:0 0 8px;font-size:1.08rem;font-weight:700}
 #back{background:none;font-size:1.9rem;padding:0 4px;line-height:1}
 .night #back{color:#e8d6ff}
-#menu{background:#fff;border:2px solid var(--line);font-size:1.4rem;padding:4px 10px;margin-right:4px}
+#menu{background:#f6f0fd;border:2px solid var(--line);font-size:1.4rem;padding:4px 10px;margin-right:4px}
 .hero{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0}
 #mascot{background:none;padding:0;width:min(46%,230px);flex:none}
 #mascot img{display:block;width:100%}
-#mascot img.pose{-webkit-mask:radial-gradient(closest-side,#000 82%,#0000);mask:radial-gradient(closest-side,#000 82%,#0000);transform:scale(1.08)}
 .who{min-width:0;max-width:300px}.who h2{font-size:1.4rem;font-weight:800}
-.say{background:#fff;color:#2e1a4d;border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+.say{background:#f4edfc;color:#24103f;border:2px solid var(--line);border-radius:18px;padding:12px 14px}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start}
 .col{display:flex;flex-direction:column;gap:12px;min-width:0}
-.card{background:var(--card);border:2px solid #fff;border-radius:20px;padding:14px 16px;box-shadow:0 4px 14px #5a3a8a1a;min-width:0;color:#2e1a4d}
+.card{background:var(--card);border:2px solid #b595de;border-radius:20px;padding:14px 16px;box-shadow:0 4px 14px #5a3a8a1a;min-width:0;color:#24103f}
 .center{text-align:center;font-weight:700}
-.link{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;font-weight:700;font-size:1.05rem;box-shadow:0 3px 10px #5a3a8a14;color:#2e1a4d}
+.link{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;font-weight:700;font-size:1.05rem;box-shadow:0 3px 10px #5a3a8a14;color:#24103f}
 .ic{width:1.4em;height:1.4em;vertical-align:-.34em;flex:none}h1 .ic{width:1.15em;height:1.15em}.link span:first-child{font-size:1.7rem;display:flex;padding:4px;border-radius:12px;background:var(--soft)}.link .ic{width:1em;height:1em}#menu{color:#5d3791}.link:after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border:solid var(--ac);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
 .cosmo{background:linear-gradient(135deg,#453279,#7a559f);border-color:#b48fdc;color:#fff}
 .mut{color:var(--mut);font-size:.85rem}.ex{text-align:center;margin:14px 0 0}.night .ex{color:#fff}
@@ -49,24 +48,47 @@ h2{margin:0 0 8px;font-size:1.08rem;font-weight:700}
 .metas .card{padding:10px;font-size:.8rem}.metas b{display:block;font-size:1.15rem}
 .bar{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
 .subj{margin-top:12px}.subj div:first-child{display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px}
-select,input[type=text],input[type=date],input[type=search]{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px;min-width:0;width:100%;color:#2e1a4d}
-.cta{width:100%;background:#7c52ab;color:#fff;font-weight:700;margin-top:10px}
+select,input[type=text],input[type=date],input[type=search]{background:#f6f0fd;border:2px solid var(--line);border-radius:12px;padding:8px;min-width:0;width:100%;color:#24103f}
+.cta{width:100%;background:#54298c;color:#fff;font-weight:700;margin-top:10px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 form{display:flex;flex-direction:column;gap:8px}
 label.task{display:flex;gap:10px;align-items:center;padding:6px 0}
 label.task input{width:20px;height:20px;flex:none;accent-color:var(--ac)}
 input:checked+span{text-decoration:line-through;color:var(--mut)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0}
-nav{position:fixed;inset:auto 0 0 0;background:#fbf7fe;border-top:2px solid var(--soft);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));justify-content:center;padding:6px 2px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav{position:fixed;inset:auto 0 0 0;background:#dccaf3;border-top:2px solid var(--soft);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));justify-content:center;padding:6px 2px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
 @media(min-width:700px){nav{padding-inline:calc(50% - 330px)}}
 nav button{background:none;padding:5px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:clamp(.5rem,2.4vw,.8rem);color:var(--mut);min-width:0}
 nav img{height:32px;max-width:100%;object-fit:contain}
 nav button[aria-current]{background:var(--soft);color:#5d3791;font-weight:700}
-#drawer{position:fixed;inset:0 0 0 auto;width:min(300px,85vw);background:#fbf8fe;color:#2e1a4d;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 16px;overflow:auto;z-index:20;box-shadow:0 0 40px #0005}
+#drawer{position:fixed;inset:0 0 0 auto;width:min(300px,85vw);background:#eee3fa;color:#24103f;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 16px;overflow:auto;z-index:20;box-shadow:0 0 40px #0005}
 #drawer button{display:block;width:100%;text-align:left;margin-top:6px}
 #drawer button[hidden]{display:none}
+.wrap{position:relative;z-index:2}
+h1 .ic{width:1.3em;height:1.3em}.ic{object-fit:contain}
+.link span:first-child{width:50px;height:50px;padding:3px;justify-content:center;align-items:center;flex:none;border-radius:50%}.link .ic{width:44px;height:44px}
+.deco{position:absolute;pointer-events:none;z-index:-1}
+.hero{position:relative}.hero .deco{z-index:3}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;margin:10px -12px 0;pointer-events:none}.foot img{width:min(34%,150px)}.foot img:last-child{transform:scaleX(-1)}
+.foot img.mid{width:74px;transform:none}
+#sky{display:none;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.night #sky{display:block}
+body.night{background:radial-gradient(60% 35% at 85% 18%,#7b3fb0aa,transparent 70%),radial-gradient(70% 40% at 5% 55%,#3b4aa0aa,transparent 70%),radial-gradient(80% 40% at 70% 90%,#a0489caa,transparent 70%),linear-gradient(180deg,#0d0826,#211248 50%,#3a1d63) fixed}
+#sky i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px #cdb4ff}
+#sky img,#sky svg{position:absolute;filter:drop-shadow(0 0 10px #c9a6ff)}
+#sky .wheel{width:min(130vw,640px);left:50%;top:-4%;margin-left:calc(min(130vw,640px)/-2);opacity:.16;filter:none}
+.night header h1,.night .who h2{text-shadow:0 0 14px #b98cff}
+.night .card:not(.cosmo),.night .link{background:linear-gradient(135deg,#3a2370e0,#24154ce0);border-color:#9d74e0;color:#f1e8ff;box-shadow:0 0 16px #8a5fe055}
+.night .link span:first-child{background:radial-gradient(#f6efff,#bfa2ee);box-shadow:0 0 14px #b98cff}
+.night .link:after{border-color:#e2cbff}
+.night .say{background:#efe4ff;box-shadow:0 0 18px #a878f088}
+.cosmo{box-shadow:0 0 22px #b98cff77;position:relative}
+.arc{display:flex;gap:12px;align-items:center}.arc img{width:74px;flex:none;filter:drop-shadow(0 0 8px #ffe2a8)}
+@media (prefers-reduced-motion:no-preference){#sky i{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.2}}#sky .wheel{animation:rt 120s linear infinite}@keyframes rt{to{transform:rotate(360deg)}}#sky .fly{animation:fl 7s ease-in-out infinite}@keyframes fl{50%{translate:0 -12px}}}
+.ic,nav img{filter:saturate(1.7) contrast(1.4) brightness(.9)}.link span:first-child,.night .link span:first-child{background:#f8f2ff}
 </style>
-<img class="flor l" src="assets/fl.webp" alt=""><img class="flor r" src="assets/fl.webp" alt="">
+<div id="sky" aria-hidden="true"></div>
+<img class="flor l" src="assets/c-top.webp" alt=""><img class="flor r" src="assets/c-top.webp" alt="">
 <div class="wrap">
 <header><button id="back" aria-label="Voltar"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L10 16l10 10"/></svg></button><h1 id="title"></h1><button id="menu" aria-label="Abrir menu"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h20M6 16h20M6 23h20"/></svg></button></header>
 <main id="view"></main>
@@ -75,7 +97,8 @@ nav button[aria-current]{background:var(--soft);color:#5d3791;font-weight:700}
 <aside id="drawer" hidden aria-label="Menu"></aside>
 <script>
 const IC={'tulip': '<path d="M16 29V17" fill="none"/><path d="M16 26c-7 0-9-5-9-7 6 0 9 3 9 7Z" fill="#e8daf6"/><path d="M9 5l4 4 3-6 3 6 4-4c2 8-2 13-7 13S7 13 9 5Z" fill="#c3a2ea"/>', 'lotus': '<path d="M16 25C4 27 2 17 2 13c8 0 14 5 14 12Z" fill="#e8daf6"/><path d="M16 25c12 2 14-8 14-12-8 0-14 5-14 12Z" fill="#e8daf6"/><path d="M16 25c-8-5-7-14 0-20 7 6 8 15 0 20Z" fill="#c3a2ea"/>', 'moon': '<path d="M19 3a13 13 0 1 0 10 19A11 11 0 0 1 19 3Z" fill="#c3a2ea"/><path d="M24 4Q25.4 7.6 29 9Q25.4 10.4 24 14Q22.6 10.4 19 9Q22.6 7.6 24 4Z" fill="#e8daf6"/>', 'letter': '<rect x="3" y="7" width="26" height="19" rx="4" fill="#e8daf6"/><path d="M4 9l12 10L28 9" fill="none"/><path d="M16 26C4 19 11 11 16 17C21 11 28 19 16 26Z" fill="#8a5fbd"/>', 'leaf': '<path d="M16 29V15" fill="none"/><path d="M16 18C6 19 4 11 4 8c8-1 12 3 12 10Z" fill="#c3a2ea"/><path d="M16 15c0-8 5-11 12-11 0 8-4 12-12 11Z" fill="#e8daf6"/>', 'cap': '<path d="M8 14v8c4 5 12 5 16 0v-8" fill="#e8daf6"/><path d="M2 11L16 5l14 6-14 7Z" fill="#8a5fbd"/><path d="M28 12v9" fill="none"/><circle cx="28" cy="23" r="2" fill="#c3a2ea"/>', 'calendar': '<rect x="4" y="6" width="24" height="22" rx="4" fill="#e8daf6"/><path d="M4 13V10a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v3Z" fill="#c3a2ea"/><path d="M10 3v6M22 3v6" fill="none"/><circle cx="11" cy="19" r="1.6" fill="#8a5fbd"/><circle cx="17" cy="19" r="1.6" fill="#8a5fbd"/><circle cx="11" cy="23.5" r="1.6" fill="#8a5fbd"/>', 'gear': '<path d="M14 3h4l1 4 3 1.500 4-2 2.500 3.500-3 3v4l3 3-2.500 3.500-4-2-3 1.500-1 4h-4l-1-4-3-1.500-4 2L3.500 20l3-3v-4l-3-3L6 6.500l4 2L13 7Z" fill="#c3a2ea"/><circle cx="16" cy="15" r="4.5" fill="#e8daf6"/>', 'book': '<path d="M16 9C12 5 6 6 3 7v19c4-1 9-1 13 2 4-3 9-3 13-2V7c-3-1-9-2-13 2Z" fill="#e8daf6"/><path d="M16 9v19M7 13l5 1M7 18l5 1M20 14l5-1M20 19l5-1" fill="none"/><path d="M24 1Q25.12 3.88 28 5Q25.12 6.12 24 9Q22.88 6.12 20 5Q22.88 3.88 24 1Z" fill="#c3a2ea"/>', 'picture': '<rect x="3" y="5" width="26" height="22" rx="4" fill="#e8daf6"/><circle cx="21" cy="12" r="3" fill="#c3a2ea"/><path d="M5 25l8-11 6 8 3-3 6 6Z" fill="#8a5fbd"/>', 'mirror': '<path d="M16 22v7" fill="none" stroke-width="4"/><circle cx="16" cy="13" r="10" fill="#c3a2ea"/><circle cx="16" cy="13" r="6.5" fill="#e8daf6"/><path d="M13 12q1-3 4-3" fill="none"/>', 'crystal': '<circle cx="16" cy="13" r="11" fill="#c3a2ea"/><path d="M10 12q1-5 6-6" fill="none"/><path d="M8 28l3-6h10l3 6Z" fill="#8a5fbd"/><path d="M19 11Q20.12 13.879999999999999 23 15Q20.12 16.12 19 19Q17.88 16.12 15 15Q17.88 13.879999999999999 19 11Z" fill="#e8daf6"/>', 'spiral': '<circle cx="16" cy="16" r="13" fill="#e8daf6"/><path d="M16 16a2 2 0 0 1 4 0 4 4 0 0 1-8 0 6 6 0 0 1 12 0 8 8 0 0 1-16 0 10 10 0 0 1 10-10" fill="none"/>', 'cards': '<g transform="rotate(-12 11 17)"><rect x="5" y="6" width="14" height="21" rx="3" fill="#e8daf6"/></g><g transform="rotate(9 20 17)"><rect x="13" y="6" width="14" height="21" rx="3" fill="#c3a2ea"/><path d="M20 11Q21.4 14.6 25 16Q21.4 17.4 20 21Q18.6 17.4 15 16Q18.6 14.6 20 11Z" fill="#e8daf6"/></g>', 'star': '<path d="M16 3l3.800 8.300 9.200 1-6.800 6.200 1.900 9-8.100-4.600-8.100 4.600 1.900-9L3 12.300l9.200-1Z" fill="#c3a2ea"/><path d="M16 12Q17.12 14.879999999999999 20 16Q17.12 17.12 16 20Q14.879999999999999 17.12 12 16Q14.879999999999999 14.879999999999999 16 12Z" fill="#e8daf6"/>', 'dove': '<path d="M4 12q6-1 9 4c1-7 6-12 14-13-1 6-3 9-7 11q5 1 6 4-5 0-8 3c-3 6-10 6-13 2l-4 3 3-7q-1-4 0-7Z" fill="#e8daf6"/><circle cx="9" cy="14" r="1" fill="#8a5fbd"/><path d="M4 12l-3 2 4 1" fill="#c3a2ea"/>', 'brush': '<path d="M28 4L15 17l3 3L30 7q1-4-2-3Z" fill="#c3a2ea"/><path d="M15 17c-5-1-7 2-7 6q-1 3-5 3c4 5 16 4 15-6Z" fill="#8a5fbd"/>', 'salad': '<path d="M7 15a6 6 0 0 1 6-9 6 6 0 0 1 10 2 6 6 0 0 1 3 7Z" fill="#c3a2ea"/><path d="M3 15h26c0 8-6 13-13 13S3 23 3 15Z" fill="#e8daf6"/><circle cx="13" cy="11" r="2" fill="#8a5fbd"/><circle cx="21" cy="13" r="2" fill="#8a5fbd"/>', 'run': '<circle cx="20" cy="6" r="3.5" fill="#c3a2ea"/><path d="M18 11l-5 9 7 3-2 7M13 20l-4 6H4M17 13l-7 1-3 4M17 13l4 5h6" fill="none" stroke-width="3"/>', 'books': '<rect x="5" y="21" width="22" height="7" rx="2" fill="#8a5fbd"/><rect x="7" y="13" width="21" height="8" rx="2" fill="#c3a2ea"/><rect x="4" y="5" width="21" height="8" rx="2" fill="#e8daf6"/><path d="M9 5v8M23 13v8M10 21v7" fill="none"/>', 'play': '<rect x="3" y="6" width="26" height="20" rx="7" fill="#c3a2ea"/><path d="M13 11l9 5-9 5Z" fill="#fff"/>', 'folder': '<path d="M3 8a2 2 0 0 1 2-2h8l3 4h11a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" fill="#c3a2ea"/><path d="M3 14h26v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" fill="#e8daf6"/><path d="M16 26C4 19 11 11 16 17C21 11 28 19 16 26Z" fill="#8a5fbd"/>', 'errors': '<rect x="6" y="3" width="20" height="26" rx="4" fill="#c3a2ea"/><path d="M11 3v26" fill="none"/><path d="M15 11l7 7M22 11l-7 7" fill="none" stroke-width="2.500"/>', 'exam': '<rect x="5" y="3" width="19" height="26" rx="3" fill="#e8daf6"/><path d="M9 10l2 2 4-4M17 11h4M9 18l2 2 4-4M9 25h8" fill="none"/><path d="M19 27l1-5 8-9 4 4-8 9Z" fill="#c3a2ea"/>', 'ruler': '<path d="M4 4v24h24Z" fill="#c3a2ea"/><path d="M10 16v6h6ZM4 11h3M4 17h3M16 28v-3M22 28v-3" fill="#e8daf6"/>', 'atom': '<ellipse cx="16" cy="16" rx="13" ry="5" fill="none" transform="rotate(0 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5" fill="none" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5" fill="none" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="3.5" fill="#c3a2ea"/>', 'pen': '<path d="M22 3l7 7-13 13-7-7Z" fill="#c3a2ea"/><path d="M9 16l7 7-13 6Z" fill="#e8daf6"/><path d="M3 29l7-7" fill="none"/>', 'spark': '<path d="M13 7Q16.08 14.92 24 18Q16.08 21.08 13 29Q9.92 21.08 2 18Q9.92 14.92 13 7Z" fill="#c3a2ea"/><path d="M25 1Q26.68 5.32 31 7Q26.68 8.68 25 13Q23.32 8.68 19 7Q23.32 5.32 25 1Z" fill="#e8daf6"/>', 'heart': '<path d="M16 28C-6 15 7-1 16 10C25-1 38 15 16 28Z" fill="#c3a2ea"/>', 'flame': '<path d="M16 3c2 7 10 9 10 17a10 10 0 0 1-20 0c0-4 2-7 4-8 0 3 1 4 3 5-1-6 0-10 3-14Z" fill="#c3a2ea"/><path d="M16 29c-7-1-4-9 0-11 4 3 7 10 0 11Z" fill="#e8daf6"/>', 'drop': '<path d="M16 3c6 8 10 13 10 17a10 10 0 0 1-20 0c0-4 4-9 10-17Z" fill="#c3a2ea"/><path d="M11 21q1 4 4 4" fill="none"/>', 'zen': '<circle cx="16" cy="7" r="4" fill="#c3a2ea"/><path d="M11 23q-1-12 5-12t5 12Z" fill="#e8daf6"/><path d="M11 16l-6 7h5M21 16l6 7h-5" fill="none"/><path d="M3 28q6-7 13-3 7-4 13 3Z" fill="#8a5fbd"/>', 'stretch': '<circle cx="16" cy="6" r="3.5" fill="#c3a2ea"/><path d="M16 11v10l-6 8M16 21l6 8M6 6l10 8 10-8" fill="none" stroke-width="3"/>', 'target': '<circle cx="15" cy="17" r="12" fill="#e8daf6"/><circle cx="15" cy="17" r="7" fill="#c3a2ea"/><circle cx="15" cy="17" r="2.5" fill="#8a5fbd"/><path d="M15 17L27 5M23 4l4 1 1 4" fill="none"/>', 'chart': '<rect x="3" y="4" width="26" height="24" rx="4" fill="#e8daf6"/><path d="M7 23l6-7 5 4 8-10M20 10h6v6" fill="none" stroke-width="2.500"/>', 'bolt': '<path d="M19 2L6 18h8l-2 12 14-18h-9Z" fill="#c3a2ea"/>'};
-const ic=n=>`<svg class="ic" viewBox="0 0 32 32" aria-hidden="true" stroke="#5d3791" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+const ic=n=>PIC[n]?`<img class="ic" src="assets/x-${PIC[n]}.webp" alt="">`:`<svg class="ic" viewBox="0 0 32 32" aria-hidden="true" stroke="#5d3791" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+const PIC={book:'book',moon:'moon',picture:'picture',mirror:'mirror',crystal:'crystal',spiral:'spiral',cards:'cards',star:'star',dove:'dove',brush:'brush',letter:'letter',salad:'salad',run:'run',calendar:'calendar',books:'books',leaf:'leaf',drop:'drop',ruler:'ruler',atom:'atom',pen:'pen',exam:'exam',heart:'heart',spark:'spark',cap:'cap',tulip:'tulip',lotus:'lotus',target:'trophy'};
 const draw=h=>h.replace(/\{(\w+)\}/g,(m,n)=>IC[n]?ic(n):m);
 const TABS=[['home','Home','Jardim Lilás {tulip}'],['espiritualidade','Espiritualidade','Espiritualidade {lotus}'],['oraculos','Oráculos','Oráculos e Autoconhecimento {moon}'],['relacoes','Relações','Relações {letter}'],['bem','Bem-Estar','Bem-Estar {leaf}'],['vest','Vestibular','Vestibular {cap}']];
 const SUBS={
@@ -86,10 +109,10 @@ bem:[['{salad}','Alimentação'],['{run}','Treinos'],['{calendar}','Hábitos'],[
 vest:[['{play}','Vídeos recomendados'],['{folder}','Materiais no Drive'],['{errors}','Caderno de erros'],['{exam}','Simulados']]};
 const SCREEN={
 home:['e01','Um passo de cada vez, Eloá. {heart}'],
-espiritualidade:['p-esp','O que vamos cultivar hoje, Eloá?'],
-oraculos:['e13','O que o universo quer te mostrar hoje, Eloá? {star}'],
-relacoes:['p-rel','Quem está no seu coração hoje, Eloá? {heart}'],
-bem:['p-bem','Como você está cuidando de você hoje, Eloá? {leaf}'],
+espiritualidade:['e12','O que vamos cultivar hoje, Eloá?'],
+oraculos:['e14','O que o universo quer te mostrar hoje, Eloá? {star}'],
+relacoes:['e15','Quem está no seu coração hoje, Eloá? {heart}'],
+bem:['e16','Como você está cuidando de você hoje, Eloá? {leaf}'],
 vest:['e23','Foco total, Eloá! Vamos conquistar essa vaga! {books}{cap}']};
 const POOL=[['Anotar 3 gratidões','Respirar por 2 minutos','Escrever uma intenção','Tirar uma carta','Repetir uma afirmação'],['Beber um copo de água','Alongar por 5 minutos','Arrumar um cantinho','Caminhar 10 minutos','Deitar no horário'],['Revisar 1 tópico','Resolver 5 questões','Refazer 1 erro','Ler 1 página de redação','Planejar amanhã']];
 const MAT=[['{ruler} Matemática',72,'Geometria e Funções · 12/16 tópicos'],['{atom} Física',60,'Mecânica e Óptica · 9/15 tópicos'],['{pen} Redação',85,'Dissertação argumentativa · 17/20']];
@@ -103,7 +126,7 @@ function beep(f=620){if(!sound)return;try{ac=ac||new AudioContext();ac.resume();
 function quests(){let s=[...day].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);return POOL.map(p=>{const a=[...p];return[0,1,2].map(()=>{s=(s*1103515245+12345)>>>0;return a.splice((s>>>8)%a.length,1)[0]})})}
 const card=(t,b,c='')=>`<section class="card ${c}">${t?`<h2>${t}</h2>`:''}${b}</section>`;
 const links=t=>SUBS[t].map(([i,n])=>`<button class="link" data-sub="${n}"><span aria-hidden="true">${i}</span>${n}</button>`).join('');
-const hero=()=>{const[img,say]=SCREEN[tab],src=emote?'e'+String(emote).padStart(2,'0'):img;return`<div class="hero"><button id="mascot" aria-label="Tocar na Lóregon"><img class="${src[0]==='p'?'pose':''}" src="assets/${src}.webp" alt="Lóregon, menina astronauta"></button><div class="who"><h2>Lóregon {spark}</h2><div class="say">${say}</div></div></div>`};
+const hero=()=>{const[img,say]=SCREEN[tab],src=emote?'e'+String(emote).padStart(2,'0'):img;return`<div class="hero"><button id="mascot" aria-label="Tocar na Lóregon"><img src="assets/${src}.webp" alt="Lóregon, menina astronauta"></button><div class="who"><h2>Lóregon {spark}</h2><div class="say">${say}</div></div></div>`};
 const two=(a,b)=>`<div class="grid"><div class="col">${a}</div><div class="col">${b}</div></div>`;
 const example='<p class="mut ex">Números e nomes de exemplo, como nos modelos.</p>';
 const body={
@@ -111,13 +134,23 @@ home(){const q=quests(),h=now.getHours(),names=['Espiritualidade','Bem-Estar','V
 const hello=card((h<5||h>=18?'Boa noite':h<12?'Bom dia':'Boa tarde')+', Eloá',`<p class="mut">${now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})} · Mini-tarefas ${done.length}/9</p>`)+card('Frase do dia','<p>O que floresce hoje começou quando ninguém estava olhando.</p><span class="mut">Reflexão original de exemplo</span>');
 return two(hello,q.map((l,i)=>card(`${names[i]} <span class="mut">${done.filter(x=>x[0]==i).length}/3</span>`,l.map((t,j)=>`<label class="task"><input type="checkbox" data-q="${i}-${j}" ${done.includes(i+'-'+j)?'checked':''}><span>${t}</span></label>`).join(''))).join(''))},
 espiritualidade:()=>two(card('Sua Jornada de Hoje','{flame} 14 dias seguidos · Arquétipo: A Sábia / Executiva')+links('espiritualidade'),card('Reflexão de Hoje','Qual pequena ação você pode fazer agora para se alinhar com a sua intenção?'))+example,
-oraculos:()=>two(card('Seu Panorama Cósmico · 2027 {spark}','Arcano Anual: A Estrela {star}<br>Ciclo Pessoal: Número 7 {crystal}<p style="margin:8px 0 0;font-size:.9rem">Um ano de profunda intuição, sabedoria interior e preparação.</p>','cosmo')+links('oraculos'),card('{heart} Conselho de Hoje','Qual ensinamento do seu Arcano te guia agora? Silencie e confie na sua intuição.')),
+oraculos:()=>two(card('Seu Panorama Cósmico · 2027','<div class="arc"><img src="assets/x-star.webp" alt=""><div>Arcano Anual: <b>A Estrela</b><br>Ciclo Pessoal: <b>Número 7</b></div></div><p style="margin:8px 0 0;font-size:.9rem">Um ano de profunda intuição, sabedoria interior e preparação.</p>','cosmo')+links('oraculos'),card('{heart} Conselho de Hoje','Qual ensinamento do seu Arcano te guia agora? Silencie e confie na sua intuição.')),
 relacoes:()=>two(card('','{letter} 12 Cartas · 4 Pessoas Queridas','center')+links('relacoes'),card('Pessoas Queridas','<div class="people">'+[['maria','Maria'],['lucas','Lucas'],['sofia','Sofia'],['futuro','Futuro Eu']].map(([f,n])=>`<div><img src="assets/${f}.webp" alt=""><br>${n}</div>`).join('')+'</div>')+card('Reflexão do Momento','Escrever o que sentimos nos ajuda a cultivar o amor.'))+example,
 bem:()=>two(card('Ritmo de Hoje','{drop} 1,2 L · {salad} Refeições OK · {zen} 10 min meditação · {stretch} Alongamento')+links('bem'),card('Momento de Pausa','Lembre-se de respirar fundo e descansar quando precisar. Cuidar de si é o seu melhor combustível.'))+example,
 vest:()=>`<div class="metas" style="margin-bottom:12px">${card('','Meta {target}<b>Poli-USP</b>Engenharia')}${card('','Progresso {chart}<b>68%</b><div class="bar"><i style="width:68%"></i></div>')}${card('','Simulados {exam}<b>740 pts</b>28 provas')}</div>`+two(card('Gerador de Plano de Estudos {calendar}',`<div class="two"><label>Horas/dia<select id="hrs">${[2,3,4,5,6,8].map(n=>`<option value="${n}" ${n==hours?'selected':''}>${n}h</option>`).join('')}</select></label><label>Data-alvo<select><option>Nov 2027</option></select></label></div><button class="cta" id="gen">{spark} Recalcular / Gerar Plano de Estudos</button>${plan}`)+card('Matérias & Tópicos {books}',MAT.map(([n,p,d])=>`<div class="subj"><div><span>${n}</span><span>${p}%</span></div><div class="bar"><i style="width:${p}%"></i></div><span class="mut">${d}</span></div>`).join('')),card('Recursos Rápidos {bolt}',`<div class="col">${links('vest')}</div>`))+example,
 cal:()=>two(card('Novo evento',`<form id="add"><input type="text" id="evt" placeholder="Título" required aria-label="Título"><input type="date" id="evd" value="${day}" required aria-label="Data"><button>Salvar</button></form>`),card('Eventos',events.map((e,i)=>`<div class="row"><span>${e.d.split('-').reverse().join('/')} · ${esc(e.t)}</span><button data-del="${i}" aria-label="Excluir">✕</button></div>`).join('')||'<p class="mut">Nenhum evento ainda.</p>')),
 cfg:()=>card('Sons',`<div class="row"><span>Efeitos sonoros</span><button id="snd">${sound?'Ligados':'Desligados'}</button></div><button id="test">Testar som</button>`)};
 function genPlan(){const gap=MAT.map(m=>100-m[1]),sum=gap.reduce((a,b)=>a+b),week=hours*6;return'<p><b>Semana sugerida ('+week+' h, 6 dias)</b><br>'+MAT.map((m,i)=>m[0]+': '+Math.round(week*gap[i]/sum*10)/10+' h').join('<br>')+'</p>'}
+function sky(){let h='<img class="wheel" src="assets/x-spiral.webp" alt="">';
+for(let i=0;i<90;i++){const z=i%9?2:4;h+=`<i style="left:${(i*61.8)%100}%;top:${(i*37.7+i*i*.53)%100}%;width:${z}px;height:${z}px;animation-delay:${i%7*.4}s"></i>`}
+const line=(x,y,pts)=>`<svg style="left:${x};top:${y}" width="120" height="90" viewBox="0 0 120 90"><polyline points="${pts}" fill="none" stroke="#d9c2ff" stroke-width="1" opacity=".7"/>${pts.split(' ').map(q=>`<circle cx="${q.split(',')[0]}" cy="${q.split(',')[1]}" r="3" fill="#ffe9b8"/>`).join('')}</svg>`;
+h+=line('62%','11%','6,60 34,38 58,48 86,16 112,30')+line('2%','47%','8,14 30,34 62,30 74,62 104,76 62,30')+line('58%','68%','10,70 40,20 78,38 110,8');
+for(const[n,l,t,w] of [['d-moon2','74%','23%',84],['d-moon','-3%','31%',76],['d-nstar','84%','52%',62],['d-sparks','1%','70%',58],['x-crystal','80%','76%',80],['x-cards','-2%','86%',70]])h+=`<img class="fly" src="assets/${n}.webp" alt="" style="left:${l};top:${t};width:${w}px">`;
+$('#sky').innerHTML=h}
+const DECO={home:['d-but1','d-petals'],espiritualidade:['d-but2','d-lav'],relacoes:['d-but3','d-petals'],bem:['d-but1','d-ivy'],vest:['d-sparks','x-pen']};
+function decorate(){const d=DECO[tab];if(!d)return;const h=$('.hero');if(h)h.insertAdjacentHTML('beforeend',`<img class="deco" src="assets/${d[0]}.webp" alt="" style="right:-6px;top:-14px;width:58px"><img class="deco" src="assets/${d[1]}.webp" alt="" style="left:-10px;bottom:-12px;width:42px">`);
+if(tab!=='oraculos')$('#view').insertAdjacentHTML('beforeend','<div class="foot" aria-hidden="true"><img src="assets/c-bot.webp" alt=""><img class="mid" src="assets/d-bouquet.webp" alt=""><img src="assets/c-bot.webp" alt=""></div>')}
+sky();
 function render(){
 document.body.className=tab==='oraculos'&&!sub?'night':'';
 const t=TABS.find(x=>x[0]===tab);
@@ -125,6 +158,7 @@ $('#title').innerHTML=draw(sub||(t?t[2]:tab==='cal'?'Calendário {calendar}':'Co
 $('#title').style.fontSize=$('#title').textContent.length>24?'clamp(1.15rem,5vw,1.9rem)':'';
 $('#back').style.visibility=sub||tab!=='home'?'visible':'hidden';
 $('#view').innerHTML=draw(sub?`<div class="hero"><button id="mascot" aria-label="Tocar na Lóregon"><img src="assets/e07.webp" alt="Lóregon lendo"></button></div>${card(sub,'<p class="mut">Esta tela ainda não tem modelo e entra em uma próxima versão.</p>')}`:(SCREEN[tab]?hero():'<br>')+body[tab]());
+decorate();
 $('#tabs').innerHTML=TABS.map(x=>`<button data-tab="${x[0]}" ${x[0]===tab?'aria-current="page"':''}><img src="assets/i-${x[0]}.webp" alt="">${x[1]}</button>`).join('')}
 function go(t,s=''){tab=t;sub=s;emote=0;$('#drawer').hidden=true;scrollTo(0,0)}
 function drawer(){const d=$('#drawer');d.innerHTML='<button data-close>Fechar ✕</button><input type="search" id="find" placeholder="Buscar" aria-label="Buscar">'+[...TABS.map(t=>[t[0],'',t[1]]),...Object.entries(SUBS).flatMap(([k,l])=>l.map(([,n])=>[k,n,n])),['cal','','Calendário'],['cfg','','Configurações']].map(([k,s,n])=>`<button data-tab="${k}" data-s="${s}">${n}</button>`).join('');d.hidden=false}
