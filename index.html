@@ -3,110 +3,141 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>body{margin:0}[hidden]{display:none!important}</style>
+<style>[hidden]{display:none!important}</style>
 </head>
 <body>
 <title>Lóregon</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="Protótipo responsivo do planner Lóregon: jardim lilás com mascote astronauta, nove mini-tarefas diárias, seis abas, menu lateral, calendário e sons ao toque.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Nunito:wght@400;600;800&display=swap">
+<meta name="claude:search" content="Protótipo responsivo do planner Lóregon: telas lilás com flores e mascote astronauta, seis abas, mini-tarefas, oráculos noturnos, painel de vestibular e calendário.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
 <style>
-/* Layout: cabeçalho, conteúdo em grade dentro de moldura botânica, 6 abas fixas */
-:root{--bg:#f3effb;--card:#fff;--fg:#2d1f4a;--mut:#665784;--ac:#6d3fc0;--soft:#e6dbf8;--brown:#8a5f45}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1329;--card:#261c3c;--fg:#f0e9ff;--mut:#b7a8d6;--ac:#c3a2ff;--soft:#3a2b5a;--brown:#c99b7c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1a1329;--card:#261c3c;--fg:#f0e9ff;--mut:#b7a8d6;--ac:#c3a2ff;--soft:#3a2b5a;--brown:#c99b7c;color-scheme:dark}
+/* Layout: moldura floral, cabeçalho, Lóregon + balão, cartões em coluna (2 colunas no desktop), 6 abas. Visual claro fixo, como nos exemplos. */
+:root{--bg:#f4ebf8;--bg2:#e9e6f8;--card:#fbf8fe;--fg:#2e1a4d;--mut:#66548a;--ac:#8a5fbd;--line:#c9aee6;--soft:#e8daf6}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font:16px/1.45 Nunito,system-ui,sans-serif;padding-bottom:96px}
-.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px}
-h1,h2{font-family:Fraunces,Georgia,serif;margin:0;text-wrap:balance}h1{font-size:1.6rem}h2{font-size:1.05rem;margin-bottom:8px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:var(--soft);border-radius:14px;padding:8px 14px}
+body{margin:0;min-height:100vh;background:linear-gradient(170deg,var(--bg),var(--bg2)) fixed;color:var(--fg);font:16px/1.4 Figtree,system-ui,sans-serif;padding-bottom:104px}
+body.night{background:linear-gradient(180deg,#2a2150,#4b3578 55%,#9a78bd) fixed}
+.night header h1,.night .who h2{color:#e8d6ff}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));padding-block:30px 16px}
+.flor{position:fixed;top:env(safe-area-inset-top,0px);width:clamp(70px,22vw,120px);pointer-events:none;z-index:1}
+.flor.l{left:0}.flor.r{right:0;transform:scaleX(-1)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:var(--soft);border-radius:14px;padding:9px 14px}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.frame{position:relative;border:2px solid var(--brown);border-radius:28px;padding:34px 14px 30px}
-.frame>svg{position:absolute;width:86px;height:34px;pointer-events:none}
-.tl{top:0;left:8px}.br{bottom:0;right:8px;transform:rotate(180deg)}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.card{background:var(--card);border-radius:18px;padding:14px;min-width:0}
-.wide{grid-column:1/-1}.mut{color:var(--mut);font-size:.9rem}
-.hero{display:flex;gap:12px;align-items:center}
-#mascot{background:none;padding:0;width:110px;flex:none}
-.say{background:var(--soft);border-radius:16px;padding:10px 12px;min-width:0}
-label.task{display:flex;gap:10px;padding:7px 0;align-items:center}
-label.task input{width:20px;height:20px;accent-color:var(--ac);flex:none}
+header{display:flex;align-items:center;gap:8px;padding-left:22px;position:relative;z-index:2;min-height:52px}
+h1{margin:0;font-size:clamp(1.45rem,6.5vw,2.1rem);font-weight:800;flex:1;min-width:0;line-height:1.1}
+h2{margin:0 0 8px;font-size:1.08rem;font-weight:700}
+#back{background:none;font-size:1.9rem;padding:0 4px;line-height:1}
+.night #back{color:#e8d6ff}
+#menu{background:#fff;border:2px solid var(--line);font-size:1.5rem;padding:4px 14px;margin-right:8px}
+.hero{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0}
+#mascot{background:none;padding:0;width:min(46%,230px);flex:none}
+#mascot img{display:block;width:100%}
+#mascot img.pose{-webkit-mask:radial-gradient(closest-side,#000 82%,#0000);mask:radial-gradient(closest-side,#000 82%,#0000);transform:scale(1.08)}
+.who{min-width:0;max-width:300px}.who h2{font-size:1.4rem;font-weight:800}
+.say{background:#fff;color:#2e1a4d;border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.card{background:var(--card);border:2px solid #fff;border-radius:20px;padding:14px 16px;box-shadow:0 4px 14px #5a3a8a1a;min-width:0;color:#2e1a4d}
+.center{text-align:center;font-weight:700}
+.link{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;font-weight:700;font-size:1.05rem;box-shadow:0 3px 10px #5a3a8a14;color:#2e1a4d}
+.link span:first-child{font-size:1.5rem}.link:after{content:"›";margin-left:auto;color:var(--ac);font-size:1.6rem;line-height:1}
+.cosmo{background:linear-gradient(135deg,#453279,#7a559f);border-color:#b48fdc;color:#fff}
+.mut{color:var(--mut);font-size:.85rem}.ex{text-align:center;margin:14px 0 0}.night .ex{color:#fff}
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+.people img{width:100%;max-width:84px;border-radius:50%;border:3px solid var(--line)}
+.metas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.metas .card{padding:10px;font-size:.8rem}.metas b{display:block;font-size:1.15rem}
+.bar{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.subj{margin-top:12px}.subj div:first-child{display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px}
+select,input[type=text],input[type=date],input[type=search]{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px;min-width:0;width:100%;color:#2e1a4d}
+.cta{width:100%;background:#7c52ab;color:#fff;font-weight:700;margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+form{display:flex;flex-direction:column;gap:8px}
+label.task{display:flex;gap:10px;align-items:center;padding:6px 0}
+label.task input{width:20px;height:20px;flex:none;accent-color:var(--ac)}
 input:checked+span{text-decoration:line-through;color:var(--mut)}
-.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
-.tile{background:var(--card);border-radius:18px;padding:18px 10px;font-weight:800}
-.tile b{display:block;font-size:1.7rem;color:var(--ac)}
-nav{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--soft);display:grid;grid-template-columns:repeat(6,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
-nav button{background:none;padding:4px 0;font-size:clamp(.56rem,2.5vw,.82rem);min-width:0;color:var(--mut)}
-nav button b{display:block;font-size:1.2rem}
-nav button[aria-current]{color:var(--ac);background:var(--soft)}
-#drawer{position:fixed;inset:0 0 0 auto;width:min(300px,85vw);background:var(--card);padding:calc(16px + env(safe-area-inset-top,0px)) 16px 16px;overflow:auto;z-index:20;box-shadow:0 0 40px #0006}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0}
+nav{position:fixed;inset:auto 0 0 0;background:#fbf7fe;border-top:2px solid var(--soft);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));justify-content:center;padding:6px 2px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+@media(min-width:700px){nav{padding-inline:calc(50% - 330px)}}
+nav button{background:none;padding:5px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:clamp(.5rem,2.4vw,.8rem);color:var(--mut);min-width:0}
+nav img{height:32px;max-width:100%;object-fit:contain}
+nav button[aria-current]{background:var(--soft);color:#5d3791;font-weight:700}
+#drawer{position:fixed;inset:0 0 0 auto;width:min(300px,85vw);background:#fbf8fe;color:#2e1a4d;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 16px;overflow:auto;z-index:20;box-shadow:0 0 40px #0005}
 #drawer button{display:block;width:100%;text-align:left;margin-top:6px}
-input[type=text],input[type=date],input[type=search]{background:var(--bg);border:1px solid var(--soft);border-radius:12px;padding:8px;width:100%;min-width:0}
-form{display:flex;flex-wrap:wrap;gap:8px}
-.row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0}
-@media (prefers-reduced-motion:no-preference){#mascot svg{animation:f 4s ease-in-out infinite}@keyframes f{50%{transform:translateY(-6px)}}}
+#drawer button[hidden]{display:none}
 </style>
+<img class="flor l" src="assets/fl.webp" alt=""><img class="flor r" src="assets/fl.webp" alt="">
 <div class="wrap">
-<header><h1 id="title"></h1><button id="menu" aria-label="Abrir menu">≡</button></header>
-<div class="frame">
-<svg class="tl" viewBox="0 0 86 34" aria-hidden="true"><path d="M2 30Q20 4 80 12" fill="none" stroke="var(--brown)" stroke-width="2"/><g fill="var(--ac)"><circle cx="20" cy="13" r="6"/><circle cx="56" cy="9" r="5"/><ellipse cx="38" cy="18" rx="8" ry="4"/></g><circle cx="20" cy="13" r="2" fill="var(--soft)"/></svg>
-<svg class="br" viewBox="0 0 86 34" aria-hidden="true"><path d="M2 30Q20 4 80 12" fill="none" stroke="var(--brown)" stroke-width="2"/><g fill="var(--ac)"><circle cx="24" cy="12" r="5"/><ellipse cx="52" cy="14" rx="8" ry="4"/><circle cx="72" cy="11" r="6"/></g></svg>
+<header><button id="back" aria-label="Voltar">‹</button><h1 id="title"></h1><button id="menu" aria-label="Abrir menu">≡</button></header>
 <main id="view"></main>
-</div>
 </div>
 <nav id="tabs" aria-label="Abas"></nav>
 <aside id="drawer" hidden aria-label="Menu"></aside>
 <script>
-const TABS=[['home','Home','✿','Jardim Lilás'],['espiritualidade','Espírito','☾','Espiritualidade'],['oraculos','Oráculos','✦','Oráculos'],['relacoes','Relações','♡','Relações'],['bem','Bem-Estar','❀','Bem-Estar'],['vest','Vestibular','✎','Vestibular']];
-const SUBS={espiritualidade:['Gratidão','Atração','Vision Board','Arquétipos'],oraculos:['Mapa da Vida','Mandala','Arcanos','Tarô','Baralho Cigano'],relacoes:['Avatares','Cartas'],bem:['Alimentação','Treinos','Hábitos','Acervo'],vest:['Edital','Caderno de erros','Simulados','Plano']};
+const TABS=[['home','Home','Jardim Lilás 🌷'],['espiritualidade','Espiritualidade','Espiritualidade 🪷'],['oraculos','Oráculos','Oráculos e Autoconhecimento 🌙'],['relacoes','Relações','Relações 💌'],['bem','Bem-Estar','Bem-Estar 🌱'],['vest','Vestibular','Vestibular 🎓']];
+const SUBS={
+espiritualidade:[['📖','Gratidão & Afirmações'],['🌙','Lei da Atração'],['🖼️','Vision Board'],['🪞','Arquétipos']],
+oraculos:[['🔮','Mapa da Vida'],['🌀','Mandala 3D'],['🃏','Arcanos'],['🌟','Tarô'],['🕊️','Baralho Cigano']],
+relacoes:[['🖌️','Retratos & Avatares'],['💌','Cartas Afetivas']],
+bem:[['🥗','Alimentação'],['🏃‍♀️','Treinos'],['🗓️','Hábitos'],['📚','Acervo']],
+vest:[['▶️','Vídeos recomendados'],['📁','Materiais no Drive'],['📕','Caderno de erros'],['📝','Simulados']]};
+const SCREEN={
+home:['e01','Um passo de cada vez, Eloá. 💜'],
+espiritualidade:['p-esp','O que vamos cultivar hoje, Eloá?'],
+oraculos:['e13','O que o universo quer te mostrar hoje, Eloá? 🌌'],
+relacoes:['p-rel','Quem está no seu coração hoje, Eloá? 💕'],
+bem:['p-bem','Como você está cuidando de você hoje, Eloá? 🌿'],
+vest:['e23','Foco total, Eloá! Vamos conquistar essa vaga! 📚🎓']};
 const POOL=[['Anotar 3 gratidões','Respirar por 2 minutos','Escrever uma intenção','Tirar uma carta','Repetir uma afirmação'],['Beber um copo de água','Alongar por 5 minutos','Arrumar um cantinho','Caminhar 10 minutos','Deitar no horário'],['Revisar 1 tópico','Resolver 5 questões','Refazer 1 erro','Ler 1 página de redação','Planejar amanhã']];
+const MAT=[['📐 Matemática',72,'Geometria e Funções · 12/16 tópicos'],['⚛️ Física',60,'Mecânica e Óptica · 9/15 tópicos'],['✒️ Redação',85,'Dissertação argumentativa · 17/20']];
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const $=s=>document.querySelector(s);
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let tab='home',sub='',ac,sound=get('lg-sound',true),events=get('lg-ev',[]);
 const now=new Date(),day=now.toLocaleDateString('sv');
-let done=get('lg-done-'+day,[]);
+let tab='home',sub='',ac,emote=0,plan='',hours=4,sound=get('lg-sound',true),events=get('lg-ev',[]),done=get('lg-done-'+day,[]);
 function beep(f=620){if(!sound)return;try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.6,t+.09);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g).connect(ac.destination);o.start();o.stop(t+.15)}catch{}}
 function quests(){let s=[...day].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);return POOL.map(p=>{const a=[...p];return[0,1,2].map(()=>{s=(s*1103515245+12345)>>>0;return a.splice((s>>>8)%a.length,1)[0]})})}
-const FACES=[['M50 62q10 9 20 0',0],['M50 60q10 16 20 0z',0],['M53 64h14',0],['M55 62a5 5 0 1 0 10 0a5 5 0 1 0-10 0',0],['M50 62q10 9 20 0',1],['M50 67q10-9 20 0',0]];
-const SAY=['Oi, Eloá! Um passo de cada vez.','Que alegria te ver!','Respira comigo.','Uau!','Piscadinha de sorte.','Tudo bem ir devagar.'];
-let face=0;
-function mascot(){const[m,w]=FACES[face];return`<svg viewBox="0 0 120 130" width="100%" role="img" aria-label="Lóregon, menina astronauta"><rect x="34" y="92" width="52" height="34" rx="17" fill="#8b5cd6"/><circle cx="60" cy="54" r="48" fill="#e6dbf8" stroke="#8b5cd6" stroke-width="5"/><path d="M26 62C20 10 100 10 94 62C86 42 70 34 60 32C50 44 36 46 26 62" fill="#6b4532"/><ellipse cx="60" cy="58" rx="27" ry="25" fill="#f2c9a8"/><path d="M34 48q24 4 34-16q4 14 20 18q-8-26-28-26q-24 2-26 24" fill="#6b4532"/><circle cx="49" cy="52" r="4" fill="#2d1f4a"/>${w?'<path d="M66 52q5-5 10 0" fill="none" stroke="#2d1f4a" stroke-width="3"/>':'<circle cx="71" cy="52" r="4" fill="#2d1f4a"/>'}<path d="${m}" fill="none" stroke="#2d1f4a" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="108" r="7" fill="#f4d35e"/></svg>`}
-const card=(t,b,w)=>`<section class="card${w?' wide':''}"><h2>${t}</h2>${b}</section>`;
-function home(){const q=quests(),names=['Espiritualidade','Bem-Estar','Vestibular'],h=now.getHours();
-return`<div class="grid"><section class="card wide hero"><button id="mascot" aria-label="Tocar na Lóregon">${mascot()}</button><div style="min-width:0"><h2>${h<5?'Boa noite':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}, Eloá</h2><p class="mut">${now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</p><div class="say">${SAY[face]}</div></div></section>
-${card('Frase do dia','<p>O que floresce hoje começou quando ninguém estava olhando.</p><p class="mut">Reflexão original de exemplo</p>',1)}
-<div class="wide"><h2>Mini-tarefas <span id="count">${done.length}/9</span></h2></div>
-${q.map((l,i)=>card(`${names[i]} <span class="mut">${done.filter(x=>x[0]==i).length}/3</span>`,l.map((t,j)=>`<label class="task"><input type="checkbox" data-q="${i}-${j}" ${done.includes(i+'-'+j)?'checked':''}><span>${t}</span></label>`).join(''))).join('')}</div>`}
-function calendar(){return card('Novo evento',`<form id="add"><input type="text" id="evt" placeholder="Título" required aria-label="Título"><input type="date" id="evd" value="${day}" required aria-label="Data"><button>Salvar</button></form>`)+'<br>'+card('Eventos',events.map((e,i)=>`<div class="row"><span>${e.d.split('-').reverse().join('/')} · ${esc(e.t)}</span><button data-del="${i}" aria-label="Excluir">✕</button></div>`).join('')||'<p class="mut">Nenhum evento ainda.</p>')}
-function view(){
-if(tab==='home')return home();
-if(tab==='cal')return calendar();
-if(tab==='cfg')return card('Sons',`<div class="row"><span>Efeitos sonoros</span><button id="snd">${sound?'Ligados':'Desligados'}</button></div><button id="test">Testar som</button>`);
-if(sub)return card(sub,'<p class="mut">Esta tela entra na próxima versão.</p><button data-back>Voltar</button>');
-const top=tab==='oraculos'?'<div class="tiles" style="margin-bottom:10px"><div class="tile"><b>★</b>A Estrela · 2027</div><div class="tile"><b>7</b>Ciclo Pessoal</div></div>':tab==='vest'?card('Painel (exemplo)','<p>Matemática: funções, revisar<br>Redação: 1 texto pendente<br>Caderno de erros: vazio</p>')+'<br>':'';
-return top+`<div class="tiles">${SUBS[tab].map(s=>`<button class="tile" data-sub="${s}"><b>${TABS.find(t=>t[0]===tab)[2]}</b>${s}</button>`).join('')}</div>`}
+const card=(t,b,c='')=>`<section class="card ${c}">${t?`<h2>${t}</h2>`:''}${b}</section>`;
+const links=t=>SUBS[t].map(([i,n])=>`<button class="link" data-sub="${n}"><span aria-hidden="true">${i}</span>${n}</button>`).join('');
+const hero=()=>{const[img,say]=SCREEN[tab],src=emote?'e'+String(emote).padStart(2,'0'):img;return`<div class="hero"><button id="mascot" aria-label="Tocar na Lóregon"><img class="${src[0]==='p'?'pose':''}" src="assets/${src}.webp" alt="Lóregon, menina astronauta"></button><div class="who"><h2>Lóregon ✨</h2><div class="say">${say}</div></div></div>`};
+const two=(a,b)=>`<div class="grid"><div class="col">${a}</div><div class="col">${b}</div></div>`;
+const example='<p class="mut ex">Números e nomes de exemplo, como nos modelos.</p>';
+const body={
+home(){const q=quests(),h=now.getHours(),names=['Espiritualidade','Bem-Estar','Vestibular'];
+const hello=card((h<5||h>=18?'Boa noite':h<12?'Bom dia':'Boa tarde')+', Eloá',`<p class="mut">${now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})} · Mini-tarefas ${done.length}/9</p>`)+card('Frase do dia','<p>O que floresce hoje começou quando ninguém estava olhando.</p><span class="mut">Reflexão original de exemplo</span>');
+return two(hello,q.map((l,i)=>card(`${names[i]} <span class="mut">${done.filter(x=>x[0]==i).length}/3</span>`,l.map((t,j)=>`<label class="task"><input type="checkbox" data-q="${i}-${j}" ${done.includes(i+'-'+j)?'checked':''}><span>${t}</span></label>`).join(''))).join(''))},
+espiritualidade:()=>two(card('Sua Jornada de Hoje','🔥 14 dias seguidos · Arquétipo: A Sábia / Executiva')+links('espiritualidade'),card('Reflexão de Hoje','Qual pequena ação você pode fazer agora para se alinhar com a sua intenção?'))+example,
+oraculos:()=>two(card('Seu Panorama Cósmico · 2027 ✨','Arcano Anual: A Estrela ⭐<br>Ciclo Pessoal: Número 7 🔮<p style="margin:8px 0 0;font-size:.9rem">Um ano de profunda intuição, sabedoria interior e preparação.</p>','cosmo')+links('oraculos'),card('💗 Conselho de Hoje','Qual ensinamento do seu Arcano te guia agora? Silencie e confie na sua intuição.')),
+relacoes:()=>two(card('','💌 12 Cartas · 4 Pessoas Queridas','center')+links('relacoes'),card('Pessoas Queridas','<div class="people">'+[['maria','Maria'],['lucas','Lucas'],['sofia','Sofia'],['futuro','Futuro Eu']].map(([f,n])=>`<div><img src="assets/${f}.webp" alt=""><br>${n}</div>`).join('')+'</div>')+card('Reflexão do Momento','Escrever o que sentimos nos ajuda a cultivar o amor.'))+example,
+bem:()=>two(card('Ritmo de Hoje','💧 1,2 L · 🥗 Refeições OK · 🧘 10 min meditação · 🤸 Alongamento')+links('bem'),card('Momento de Pausa','Lembre-se de respirar fundo e descansar quando precisar. Cuidar de si é o seu melhor combustível.'))+example,
+vest:()=>`<div class="metas" style="margin-bottom:12px">${card('','Meta 🎯<b>Poli-USP</b>Engenharia')}${card('','Progresso 📈<b>68%</b><div class="bar"><i style="width:68%"></i></div>')}${card('','Simulados 📝<b>740 pts</b>28 provas')}</div>`+two(card('Gerador de Plano de Estudos 🗓️',`<div class="two"><label>Horas/dia<select id="hrs">${[2,3,4,5,6,8].map(n=>`<option value="${n}" ${n==hours?'selected':''}>${n}h</option>`).join('')}</select></label><label>Data-alvo<select><option>Nov 2027</option></select></label></div><button class="cta" id="gen">✨ Recalcular / Gerar Plano de Estudos</button>${plan}`)+card('Matérias & Tópicos 📚',MAT.map(([n,p,d])=>`<div class="subj"><div><span>${n}</span><span>${p}%</span></div><div class="bar"><i style="width:${p}%"></i></div><span class="mut">${d}</span></div>`).join('')),card('Recursos Rápidos ⚡',`<div class="col">${links('vest')}</div>`))+example,
+cal:()=>two(card('Novo evento',`<form id="add"><input type="text" id="evt" placeholder="Título" required aria-label="Título"><input type="date" id="evd" value="${day}" required aria-label="Data"><button>Salvar</button></form>`),card('Eventos',events.map((e,i)=>`<div class="row"><span>${e.d.split('-').reverse().join('/')} · ${esc(e.t)}</span><button data-del="${i}" aria-label="Excluir">✕</button></div>`).join('')||'<p class="mut">Nenhum evento ainda.</p>')),
+cfg:()=>card('Sons',`<div class="row"><span>Efeitos sonoros</span><button id="snd">${sound?'Ligados':'Desligados'}</button></div><button id="test">Testar som</button>`)};
+function genPlan(){const gap=MAT.map(m=>100-m[1]),sum=gap.reduce((a,b)=>a+b),week=hours*6;return'<p><b>Semana sugerida ('+week+' h, 6 dias)</b><br>'+MAT.map((m,i)=>m[0]+': '+Math.round(week*gap[i]/sum*10)/10+' h').join('<br>')+'</p>'}
 function render(){
-$('#title').textContent=tab==='cal'?'Calendário':tab==='cfg'?'Configurações':TABS.find(t=>t[0]===tab)[3];
-$('#view').innerHTML=view();
-$('#tabs').innerHTML=TABS.map(t=>`<button data-tab="${t[0]}" ${t[0]===tab?'aria-current="page"':''}><b aria-hidden="true">${t[2]}</b>${t[1]}</button>`).join('')}
-function drawer(){const d=$('#drawer');d.innerHTML='<button data-close>Fechar ✕</button><input type="search" id="find" placeholder="Buscar" aria-label="Buscar" style="margin-top:8px">'+[...TABS.map(t=>[t[0],'',t[3]]),...Object.entries(SUBS).flatMap(([k,l])=>l.map(s=>[k,s,s])),['cal','','Calendário'],['cfg','','Configurações']].map(([k,s,n])=>`<button data-tab="${k}" data-s="${s}">${n}</button>`).join('');d.hidden=false}
+document.body.className=tab==='oraculos'&&!sub?'night':'';
+const t=TABS.find(x=>x[0]===tab);
+$('#title').textContent=sub||(t?t[2]:tab==='cal'?'Calendário 📅':'Configurações ⚙️');
+$('#title').style.fontSize=$('#title').textContent.length>24?'clamp(1.15rem,5vw,1.9rem)':'';
+$('#back').style.visibility=sub||tab!=='home'?'visible':'hidden';
+$('#view').innerHTML=sub?`<div class="hero"><button id="mascot" aria-label="Tocar na Lóregon"><img src="assets/e07.webp" alt="Lóregon lendo"></button></div>${card(sub,'<p class="mut">Esta tela ainda não tem modelo e entra em uma próxima versão.</p>')}`:(SCREEN[tab]?hero():'<br>')+body[tab]();
+$('#tabs').innerHTML=TABS.map(x=>`<button data-tab="${x[0]}" ${x[0]===tab?'aria-current="page"':''}><img src="assets/i-${x[0]}.webp" alt="">${x[1]}</button>`).join('')}
+function go(t,s=''){tab=t;sub=s;emote=0;$('#drawer').hidden=true;scrollTo(0,0)}
+function drawer(){const d=$('#drawer');d.innerHTML='<button data-close>Fechar ✕</button><input type="search" id="find" placeholder="Buscar" aria-label="Buscar">'+[...TABS.map(t=>[t[0],'',t[1]]),...Object.entries(SUBS).flatMap(([k,l])=>l.map(([,n])=>[k,n,n])),['cal','','Calendário'],['cfg','','Configurações']].map(([k,s,n])=>`<button data-tab="${k}" data-s="${s}">${n}</button>`).join('');d.hidden=false}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;beep();
 if(b.id==='menu')return drawer();
 if(b.dataset.close!=null){$('#drawer').hidden=true;return}
-if(b.dataset.tab){tab=b.dataset.tab;sub=b.dataset.s||'';$('#drawer').hidden=true;scrollTo(0,0)}
-else if(b.dataset.sub)sub=b.dataset.sub;
-else if(b.dataset.back!=null)sub='';
+if(b.dataset.tab)go(b.dataset.tab,b.dataset.s);
+else if(b.dataset.sub)go(tab,b.dataset.sub);
+else if(b.id==='back')go(sub?tab:'home');
 else if(b.dataset.del){events.splice(+b.dataset.del,1);put('lg-ev',events)}
-else if(b.id==='mascot')face=(face+1)%FACES.length;
+else if(b.id==='mascot')emote=emote%24+1;
+else if(b.id==='gen')plan=genPlan();
 else if(b.id==='snd'){sound=!sound;put('lg-sound',sound)}
 else return;
 render()});
-document.addEventListener('change',e=>{const k=e.target.dataset.q;if(!k)return;done=e.target.checked?[...done,k]:done.filter(x=>x!==k);put('lg-done-'+day,done);beep(880);render()});
+document.addEventListener('change',e=>{if(e.target.id==='hrs'){hours=+e.target.value;return}const k=e.target.dataset.q;if(!k)return;done=e.target.checked?[...done,k]:done.filter(x=>x!==k);put('lg-done-'+day,done);beep(880);render()});
 document.addEventListener('submit',e=>{e.preventDefault();events.push({t:$('#evt').value,d:$('#evd').value});events.sort((a,b)=>a.d.localeCompare(b.d));put('lg-ev',events);render()});
 document.addEventListener('input',e=>{if(e.target.id!=='find')return;const v=e.target.value.toLowerCase();document.querySelectorAll('#drawer [data-tab]').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(v))});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#drawer').hidden=true});
