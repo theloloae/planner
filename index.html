@@ -113,6 +113,13 @@ details{padding:6px 0}summary{cursor:pointer;font-weight:700}
 .night .card .mut,.cosmo .mut{color:#d9c8f8}.night .card .paper,.night .card .tc{color:#24103f}.night .card .tc .mut{color:#4d3872}
 .toast{position:fixed;left:50%;translate:-50% 0;bottom:calc(96px + env(safe-area-inset-bottom,0px));background:#2a1350;color:#fff;border-radius:99px;padding:10px 18px;z-index:40;width:max-content;max-width:90vw}
 .pt{position:fixed;left:50%;top:45%;width:9px;height:9px;border-radius:50%;z-index:50;pointer-events:none;box-shadow:0 0 8px #fff;animation:pt .95s ease-out forwards}@keyframes pt{to{translate:var(--x) var(--y);opacity:0}}
+.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.moods button{display:flex;flex-direction:column;align-items:center;padding:6px 2px;font-size:.72rem;background:#f8f4ff}.moods img{width:100%;max-width:56px;aspect-ratio:1;object-fit:contain}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}.album>*{background:#f8f4ff;border-radius:14px;padding:4px;aspect-ratio:1;position:relative;min-width:0}.album img{width:100%;height:100%;object-fit:contain}.lock img{filter:brightness(0) opacity(.18)}.lock b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.4rem;color:var(--ac)}
+.moods button.on,.cal button.on{background:#54298c;color:#fff}.album button.on{box-shadow:0 0 0 3px #54298c}
+.md{text-align:center;min-width:0}.md img{width:100%;aspect-ratio:1;object-fit:contain}.md span{display:block}.md small{display:block}.chart small{display:block;font-size:.72rem}.chart{height:auto;min-height:120px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-top:8px}.cal button{padding:8px 0;position:relative;background:#f8f4ff}.cal button.today{box-shadow:inset 0 0 0 2px var(--ac)}.cal i{position:absolute;bottom:3px;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#e06aa8}
+.link.playing{box-shadow:0 0 18px #a879e8;border-color:#54298c}
+@media (prefers-reduced-motion:no-preference){#view:not(.still)>*{animation:up .35s ease-out}@keyframes up{from{opacity:.2;translate:0 8px}}#mascot img{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{translate:0 -6px}}}
 </style>
 <div id="sky" aria-hidden="true"></div>
 <img class="flor l" src="assets/c-top.webp" alt=""><img class="flor r" src="assets/c-top.webp" alt="">
@@ -178,7 +185,9 @@ const DECO={home:['d-but1','d-petals'],espiritualidade:['d-but2','d-lav'],relaco
 function decorate(){const d=DECO[tab];if(!d)return;const h=$('.hero');if(h)h.insertAdjacentHTML('beforeend',`<img class="deco" src="assets/${d[0]}.webp" alt="" style="right:-6px;top:-14px;width:58px"><img class="deco" src="assets/${d[1]}.webp" alt="" style="left:-10px;bottom:-12px;width:42px">`);
 if(tab!=='oraculos')$('#view').insertAdjacentHTML('beforeend','<div class="foot" aria-hidden="true"><img src="assets/c-bot.webp" alt=""><img class="mid" src="assets/d-bouquet.webp" alt=""><img src="assets/c-bot.webp" alt=""></div>')}
 sky();
+let seen='';
 function render(){
+$('#view').classList.toggle('still',seen===tab+sub);seen=tab+sub;
 document.body.className=tab==='oraculos'?'night':'';
 const t=TABS.find(x=>x[0]===tab);
 $('#title').innerHTML=draw(sub||(t?t[2]:tab==='cal'?'Calendário {calendar}':'Configurações {gear}'));
@@ -197,7 +206,7 @@ if(b.dataset.tab)go(b.dataset.tab,b.dataset.s);
 else if(b.dataset.sub)go(tab,b.dataset.sub);
 else if(b.id==='back')go(sub?tab:'home');
 else if(b.dataset.del){events.splice(+b.dataset.del,1);put('lg-ev',events)}
-else if(b.id==='mascot')emote=emote%24+1;
+else if(b.id==='mascot')emote=emote%owned()+1;
 else if(b.id==='snd'){sound=!sound;put('lg-sound',sound)}
 else return;
 render()});
@@ -342,8 +351,48 @@ ACT.exp=()=>{const o={};try{Object.keys(localStorage).filter(k=>k.startsWith('lg
 ACT.imp=()=>{try{const o=JSON.parse(val('bk'));const k=Object.keys(o).filter(k=>k.startsWith('lg-'));if(!k.length)throw 0;k.forEach(k=>localStorage.setItem(k,o[k]));location.reload()}catch{toast('Esse texto não é um backup válido.')}return false};
 
 /* ---------- gaveta ---------- */
-function drawer(){const d=$('#drawer');d.innerHTML=draw(`<div class="dh"><img src="assets/e01.webp" alt=""><div><b>Oi, Eloá</b><small>${done.length}/9 estrelas hoje</small></div><button data-close aria-label="Fechar">✕</button></div>`+TABS.map(([k,n])=>`<div class="ds"><button class="dt ${tab===k&&!sub?'on':''}" data-tab="${k}"><img src="assets/i-${k}.webp" alt="">${n}</button>${SUBS[k]?`<div class="chips">${SUBS[k].map(([i,s])=>`<button class="${sub===s?'on':''}" data-tab="${k}" data-s="${s}">${i} ${s}</button>`).join('')}</div>`:''}</div>`).join('')+`<div class="two dfoot"><button data-tab="cal">{calendar} Calendário</button><button data-tab="cfg">{gear} Ajustes</button></div>`);d.hidden=false;$('#scrim').hidden=false;d.scrollTop=0;d.querySelector('[data-close]').focus()}
+function drawer(){const d=$('#drawer');d.innerHTML=draw(`<div class="dh"><img src="assets/e01.webp" alt=""><div><b>Oi, Eloá</b><small>${done.length}/9 estrelas · nível ${level()}</small></div><button data-close aria-label="Fechar">✕</button></div>`+TABS.map(([k,n])=>`<div class="ds"><button class="dt ${tab===k&&!sub?'on':''}" data-tab="${k}"><img src="assets/i-${k}.webp" alt="">${n}</button>${SUBS[k]?`<div class="chips">${SUBS[k].map(([i,s])=>`<button class="${sub===s?'on':''}" data-tab="${k}" data-s="${s}">${i} ${s}</button>`).join('')}</div>`:''}</div>`).join('')+`<div class="two dfoot"><button data-tab="cal">{calendar} Calendário</button><button data-tab="cfg">{gear} Ajustes</button></div>`);d.hidden=false;$('#scrim').hidden=false;d.scrollTop=0;d.querySelector('[data-close]').focus()}
 function shut(){$('#drawer').hidden=true;$('#scrim').hidden=true}
+/* ===== extras: níveis, álbum, humor, calendário, semana, sons ===== */
+const e2=n=>'e'+String(n).padStart(2,'0');
+const keys=p=>{try{return Object.keys(localStorage).filter(k=>k.startsWith(p))}catch{return[]}};
+const xp=()=>keys('lg-done-').reduce((a,k)=>a+get(k,[]).length*5,0)+get('lg-grat',[]).length*10+get('lg-err',[]).length*5+get('lg-sim',[]).length*20+Object.values(get('lg-focus',{})).reduce((a,b)=>a+b,0)+keys('lg-mood-').length*5+Object.values(tops()).reduce((a,l)=>a+l.length*10,0);
+const level=()=>Math.floor(xp()/100)+1;
+const owned=()=>Math.min(24,4+Math.floor(xp()/30));
+const MOODS=[[2,'Radiante','Guarde esse brilho: anote o que te deixou assim.'],[3,'Alegre','Que bom! Divida essa alegria com alguém querido.'],[12,'Calma','Um bom momento para estudar sem pressa.'],[8,'Pensativa','Escrever um pouco pode organizar as ideias.'],[4,'Cansada','Descansar também é cuidar da meta.'],[10,'Sensível','Seja gentil com você hoje. Falar com alguém de confiança ajuda.'],[22,'Quero colo','Se estiver pesado, chame alguém querido. Você não precisa dar conta de tudo só.']];
+ACT.mood=v=>{save('lg-mood-'+day,+v);beep(760)};
+const moodCard=()=>{const m=get('lg-mood-'+day,0),x=MOODS.find(a=>a[0]===m);return card('Como você está hoje?',`<div class="moods">${MOODS.map(([i,n])=>`<button data-a="mood" data-v="${i}" class="${m===i?'on':''}" aria-pressed="${m===i}"><img src="assets/${e2(i)}.webp" alt="">${n}</button>`).join('')}</div>${x?`<p>${x[2]}</p>`:''}`)};
+const xpCard=()=>card(`Nível ${level()} {spark}`,`<div class="bar"><i style="width:${xp()%100}%"></i></div><p class="mut">${xp()} pontos · ${owned()} de 24 figurinhas</p>`);
+SUBS.home=[['{star}','Álbum da Lóregon'],['{chart}','Minha semana'],['{moon}','Sons para focar']];
+let pick=0;ACT.pick=v=>{pick=+v;party()};
+VIEW['Álbum da Lóregon']=()=>{const n=owned();return card(`${n} de 24 figurinhas`,`<div class="bar"><i style="width:${n/24*100}%"></i></div><p class="mut">${n<24?'Próxima em '+(30-xp()%30)+' pontos. Toque numa figurinha para comemorar.':'Álbum completo!'}</p><div class="album">${Array.from({length:24},(_,i)=>i<n?`<button data-a="pick" data-v="${i+1}" class="${pick===i+1?'on':''}" aria-label="Figurinha ${i+1}"><img src="assets/${e2(i+1)}.webp" alt=""></button>`:`<div class="lock" aria-label="Bloqueada"><img src="assets/${e2(i+1)}.webp" alt=""><b>?</b></div>`).join('')}</div>`)};
+const last7=f=>week.map(([d,l])=>({l,v:f(d)}));
+const graf=(t,a,u)=>{const max=Math.max(1,...a.map(o=>o.v));return card(t,`<div class="chart">${a.map(o=>`<div><small>${o.v?o.v.toLocaleString('pt-BR')+u:''}</small><i style="height:${o.v/max*80}px"></i><small>${o.l}</small></div>`).join('')}</div>`)};
+VIEW['Minha semana']=()=>two(graf('Mini-tarefas',last7(d=>get('lg-done-'+d,[]).length),'')+graf('Foco (minutos)',last7(d=>get('lg-focus',{})[d]||0),''),graf('Água (litros)',last7(d=>get('lg-bem-'+d,{w:0}).w*.25),'')+card('Humor',`<div class="days">${week.map(([d,l])=>{const m=get('lg-mood-'+d,0);return`<div class="md">${m?`<img src="assets/${e2(m)}.webp" alt="${MOODS.find(a=>a[0]===m)[1]}">`:'<span>·</span>'}<small>${l}</small></div>`}).join('')}</div>`));
+
+/* sons ambiente gerados no aparelho */
+let amb=null,which='';
+function stopAmb(){if(amb){amb.forEach(n=>{try{n.stop?n.stop():n.disconnect()}catch{}});amb=null}which=''}
+function noise(k){const b=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),d=b.getChannelData(0);let last=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=k==='brown'?last*3.5:w*.5}const s=ac.createBufferSource();s.buffer=b;s.loop=true;return s}
+ACT.amb=v=>{const same=which===v;stopAmb();if(same)return;try{ac=ac||new AudioContext();ac.resume();const g=ac.createGain();g.connect(ac.destination);amb=[g];which=v;
+const chain=(src,type,freq,vol)=>{const f=ac.createBiquadFilter(),a=ac.createGain();f.type=type;f.frequency.value=freq;a.gain.value=vol;src.connect(f).connect(a).connect(g);src.start();amb.push(src);return a};
+if(v==='chuva'){chain(noise('white'),'lowpass',2600,.25);chain(noise('brown'),'lowpass',500,.3)}
+if(v==='mar'){const a=chain(noise('brown'),'lowpass',700,.4),l=ac.createOscillator(),x=ac.createGain();l.frequency.value=.12;x.gain.value=.3;l.connect(x).connect(a.gain);l.start();amb.push(l)}
+if(v==='cosmo')[110,164.8,220.5,329.6].forEach((h,i)=>{const o=ac.createOscillator();o.frequency.value=h;chain(o,'lowpass',900,.05/(i*.5+1))})}catch{toast('Este aparelho não liberou o som.')}};
+VIEW['Sons para focar']=()=>card('Escolha um ambiente',`<div class="col">${[['chuva','Chuva no jardim','drop'],['mar','Ondas lilás','spiral'],['cosmo','Zumbido do cosmo','star']].map(([k,n,i])=>`<button class="link ${which===k?'playing':''}" data-a="amb" data-v="${k}"><span><img class="ic" src="assets/x-${i}.webp" alt=""></span><div>${n}<br><small>${which===k?'Tocando · toque para parar':'Toque para ouvir'}</small></div></button>`).join('')}</div>`)+card('Modo foco {bolt}',clock('foco',25)+timerBtns('foco',25));
+
+/* calendário em grade */
+let cm=new Date(now.getFullYear(),now.getMonth(),1),cd=day;
+ACT.month=v=>{cm=new Date(cm.getFullYear(),cm.getMonth()+ +v,1)};
+ACT.cday=v=>{cd=v};
+ACT.delev=v=>{events.splice(+v,1);put('lg-ev',events)};
+body.cal=()=>{const y=cm.getFullYear(),m=cm.getMonth(),first=cm.getDay(),len=new Date(y,m+1,0).getDate(),iso=n=>new Date(y,m,n).toLocaleDateString('sv');
+const grid=[...'DSTQQSS'].map(l=>`<small>${l}</small>`).join('')+'<span></span>'.repeat(first)+Array.from({length:len},(_,i)=>{const d=iso(i+1),has=events.some(e=>e.d===d)||d===goal().d;return`<button data-a="cday" data-v="${d}" class="${d===cd?'on':''} ${d===day?'today':''}">${i+1}${has?'<i></i>':''}</button>`}).join('');
+const evs=events.map((e,i)=>[e,i]).filter(([e])=>e.d===cd).map(([e,i])=>`<div class="row"><span>${esc(e.t)}</span><button class="x" data-a="delev" data-v="${i}" aria-label="Excluir">✕</button></div>`).join('');
+return two(card('',`<div class="row"><button data-a="month" data-v="-1" aria-label="Mês anterior">‹</button><b>${cm.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</b><button data-a="month" data-v="1" aria-label="Próximo mês">›</button></div><div class="cal">${grid}</div>`),card(br(cd),(cd===goal().d?'<p><b>Dia da prova! {cap}</b></p>':'')+(evs||empty('Nada marcado.'))+`<form id="add"><input type="text" id="evt" placeholder="Novo evento" required aria-label="Título"><input type="hidden" id="evd" value="${cd}"><button class="cta">Marcar neste dia</button></form>`))};
+
+const home1=body.home;
+body.home=()=>two(xpCard(),moodCard())+'<br>'+home1()+`<div class="col" style="margin-top:12px">${links('home')}</div>`;
 $('#scrim').onclick=shut;
 render();
 </script>
