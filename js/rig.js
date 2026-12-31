@@ -1,4 +1,4 @@
-// Boneca vetorial modular: é a Lóregon e também o criador de avatar. Anima por CSS + piscadas/olhar em JS.
+// Boneca vetorial modular do criador de avatar (a Lóregon fica em loregon.js).
 export const OPCOES = {
   pele: ['#ffe3cf', '#f6c9a6', '#e0a57c', '#bd7f55', '#8c5636', '#5e3823'],
   cabelo: ['curto', 'chanel', 'longo', 'ondulado', 'coque', 'marias', 'cacheado', 'raspado'],
@@ -94,30 +94,3 @@ export function boneca(cfg = LOREGON, { rotulo = 'Avatar', corpo = true } = {}) 
 </g></svg>`;
 }
 
-const EXPR = { feliz: 'alegre', festa: 'alegre', foco: 'focada', triste: 'triste', cansada: 'serena', calma: 'serena', surpresa: 'surpresa', erro: 'triste', idle: 'sorriso' };
-const EXTRA = { festa: '✦', feliz: '♥', cansada: 'z', foco: '✎', triste: '•', erro: '!' };
-// Monta a Lóregon viva dentro de um elemento. Devolve {humor(), gesto()}.
-export function mascote(el, humorInicial = 'idle', cfg = LOREGON) {
-  let humor = humorInicial, timer;
-  const desenha = h => {
-    el.innerHTML = boneca({ ...cfg, expressao: EXPR[h] || 'sorriso', ...(h === 'foco' ? { acessorio: 'oculos' } : {}) }, { rotulo: 'Lóregon' }) +
-      (EXTRA[h] ? `<span class="aura" aria-hidden="true">${`<b>${EXTRA[h]}</b>`.repeat(3)}</span>` : '');
-    el.dataset.humor = h;
-  };
-  desenha(humor);
-  const piscar = () => {
-    if (!el.isConnected) return removeEventListener('pointermove', olhar);
-    el.classList.add('pisca'); setTimeout(() => el.classList.remove('pisca'), 140);
-    timer = setTimeout(piscar, 1800 + Math.random() * 3200);
-  };
-  const olhar = e => {
-    const r = el.getBoundingClientRect();
-    const x = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / 160)), y = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height * .4) / 200));
-    el.style.setProperty('--olhox', x * 2.6 + 'px'); el.style.setProperty('--olhoy', y * 2 + 'px');
-  };
-  timer = setTimeout(piscar, 1500); addEventListener('pointermove', olhar, { passive: true });
-  return {
-    humor(h, ms) { humor = ms ? humor : h; desenha(h); if (ms) setTimeout(() => el.isConnected && desenha(humor), ms); },
-    gesto(g) { el.classList.remove('acena', 'pula', 'gira', 'nega'); void el.offsetWidth; el.classList.add(g); }
-  };
-}

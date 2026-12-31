@@ -70,7 +70,3 @@ export function rituais(el) {
   $$('[data-r]', el).forEach(c => c.onchange = () => { tudo[h] = $$('[data-r]:checked', el).map(x => x.dataset.r); db.set('rituais', tudo); som(c.checked ? 'feliz' : 'toque'); });
   acoes(el, { cons: () => { const c = $('#cons', el); respirar(c, ['Obrigada por este alimento…', 'Que traga saúde…', 'E luz para o meu corpo.']); som('magia'); setTimeout(() => { c.innerHTML = ''; }, 12500); } });
 }
-export function santuario(el) {
-  const itens = [['mapa', 'Mapa da Vida', 'Numerologia, tarô e Árvore da Vida', 'crystal'], ['tarot', 'Oráculo', 'Tarô e Cigano', 'cards'], ['desabafo', 'Carta não enviada', 'Escreva e deixe ir', 'letter'], ['cartas', 'Cartas guardadas', 'Para abrir no futuro', 'brush'], ['gratidao', 'Pote de luz', 'Gratidão e boas ações', 'heart'], ['meditar', 'Meditação', 'Guiada, por momento', 'lotus'], ['rituais', 'Rituais', 'Manhã e noite', 'moon']];
-  el.innerHTML = html`${itens.map(([r, t, d, i]) => html`<button class="atalho" data-go="${r}"><img src="assets/x-${i}.webp" alt=""><span><b>${t}</b><small>${d}</small></span></button>`)}`;
-}

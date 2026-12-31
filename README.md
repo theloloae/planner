@@ -6,8 +6,9 @@ PWA mobile-first, sem build: HTML, CSS e módulos JavaScript. Os dados ficam no 
 | Pasta | O que tem |
 |---|---|
 | `js/store.js` | dados, perfil e backup |
-| `js/rig.js` | Lóregon animada (SVG) e criador de avatar |
-| `js/screens/` | telas: Hoje, Visão, Foco, Corpo, Santuário, Diário, Ajustes |
+| `js/loregon.js` | Lóregon: os desenhos originais animados em canvas |
+| `js/rig.js` | criador de avatar (SVG) |
+| `js/screens/` | abas: Home, Espiritualidade, Oráculos, Relações, Bem-Estar, Vestibular, e suas telas |
 | `js/data/` | numerologia, tarô (78), cigano (36), hábitos |
 | `api/analisar-erro.js` | única função serverless |
 | `sw.js`, `manifest.webmanifest` | instalação e uso offline |
@@ -18,7 +19,7 @@ PWA mobile-first, sem build: HTML, CSS e módulos JavaScript. Os dados ficam no 
 
 ## Etapas
 1. Feito: base, navegação, mascote, avatar, PWA.
-2. Feito: Visão, Santuário, Foco, Corpo, Diário.
+2. Feito: as seis abas.
 3. Falta: publicar, testar no celular real (microfone, instalação, sons) e configurar a IA.
 4. Ideias: notificações, sincronização entre aparelhos, obras obrigatórias com plano de leitura.
 

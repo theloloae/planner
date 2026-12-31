@@ -1,6 +1,6 @@
 import * as db from '../store.js';
 import { html, raw, card, vazio, br, num, $, $$, acoes, envio, toast, confirmar, confete, opcoes, foto } from '../ui.js';
-import { mascote } from '../rig.js';
+import { mascote } from '../loregon.js';
 import { som, ambiente, ambienteAtual, AMBIENTES } from '../sound.js';
 import { respirar } from './ritual.js';
 import { diaBem, setBem } from './hoje.js';
@@ -147,7 +147,7 @@ export function foco(el) {
     <button class="btn leve largo" data-go="erros">Anotar um erro agora</button>`)}
   ${card('Como render mais', html`<p>Feche o material e escreva o que lembra. Depois, faça questões misturando assuntos. Teoria em 30% do bloco, prática em 70%.</p>`, 'papel')}
   ${card('Tempo por matéria', porMat.length ? porMat.map(([a, m]) => html`<div class="area"><span>${a}</span><div class="bar"><i style="width:${m / max * 100}%"></i></div><b>${m}m</b></div>`) : vazio('Seu primeiro bloco aparece aqui.'))}`;
-  mascote($('#lf', el), T && T.pausa == null ? 'foco' : 'calma');
+  mascote($('#lf', el), T && T.pausa == null ? 'foco' : 'idle', 7);
   acoes(el, {
     dur: m => { durar = +m; volta(); },
     ir: () => { comecar($('#fmat', el).value, durar); som('magia'); volta(); },

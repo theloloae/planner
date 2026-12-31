@@ -1,6 +1,6 @@
 import * as db from '../store.js';
 import { html, raw, card, vazio, br, $, $$, acoes, envio, toast, confete } from '../ui.js';
-import { mascote } from '../rig.js';
+import { mascote } from '../loregon.js';
 import { som } from '../sound.js';
 import { marcos } from './diario.js';
 import { aneis, metaCopos } from './corpo.js';
@@ -45,16 +45,16 @@ export function render(el) {
   const faltam = Math.max(0, Math.ceil((new Date(p.prova + 'T00:00') - new Date()) / 864e5));
   const q = fr.length ? fr[iFrase % fr.length] : null;
   const pend = pendencias();
-  const humor = HUMORES.find(x => x[0] === d.humor)?.[2] || (h >= 23 || h < 6 ? 'cansada' : 'idle');
+  const humor = HUMORES.find(x => x[0] === d.humor)?.[2] || 'idle';
   const energia = d.energia ?? 60;
   el.innerHTML = html`
   <div class="palco"><button class="mascote" id="lore" aria-label="Brincar com a Lóregon"></button>
-    <div class="balao" id="balao" aria-live="polite">${h < 5 ? 'Ainda acordada' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'}, ${p.nome}. ${pend.length ? `Temos ${pend.length} coisa(s) para cuidar hoje.` : 'Tudo em dia por aqui.'}</div></div>
+    <div class="fala"><h2>Lóregon</h2><div class="balao" id="balao" aria-live="polite">${h < 5 ? 'Ainda acordada' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'}, ${p.nome}. ${pend.length ? `Temos ${pend.length} coisa(s) para cuidar hoje.` : 'Tudo em dia por aqui.'}</div></div></div>
   <p class="contagem"><b>${faltam}</b> dias até a 1ª fase (${br(p.prova)})</p>
   ${bussola(p)}
-  ${card('Como está sua energia?', html`<input type="range" id="energia" min="0" max="100" step="5" value="${energia}" aria-label="Energia"><p class="mut">${energia < 35 ? 'Energia baixa: hoje vale a regra dos 2 minutos e pausas maiores. Sem culpa.' : energia > 70 ? 'Energia alta: bom momento para as questões difíceis de exatas.' : 'Energia média: um bloco de cada vez.'}</p>${energia < 35 ? html`<button class="btn" data-go="corpo">Ver versão mínima</button>` : ''}`)}
+  ${card('Como está sua energia?', html`<input type="range" id="energia" min="0" max="100" step="5" value="${energia}" aria-label="Energia"><p class="mut">${energia < 35 ? 'Energia baixa: hoje vale a regra dos 2 minutos e pausas maiores. Sem culpa.' : energia > 70 ? 'Energia alta: bom momento para as questões difíceis de exatas.' : 'Energia média: um bloco de cada vez.'}</p>${energia < 35 ? html`<button class="btn" data-go="bem">Ver versão mínima</button>` : ''}`)}
   ${card('A única coisa de hoje', html`<p class="passo">${d.unica || `Um bloco de ${daVez()}`}</p><button class="btn largo" data-go="foco">Começar agora</button><form id="unica" class="inline"><input name="t" placeholder="Trocar por outra" maxlength="80" required aria-label="A única coisa"><button class="btn leve">Definir</button></form>`)}
-  ${card('Seu corpo hoje', html`${aneis()}<div class="duas"><button class="btn" data-a="agua" data-v="1">+ 250 ml</button><button class="btn leve" data-go="corpo">Abrir Corpo</button></div>`)}
+  ${card('Seu corpo hoje', html`${aneis()}<div class="duas"><button class="btn" data-a="agua" data-v="1">+ 250 ml</button><button class="btn leve" data-go="bem">Abrir Corpo</button></div>`)}
   ${pilula()}
   ${card('Prioridades de hoje', html`
     ${tarefas.map(t => html`<div class="linha"><label class="tarefa"><input type="checkbox" data-t="${t.id}" ${t.feita ? 'checked' : ''}><span>${t.texto}</span></label><button class="x" data-a="del" data-v="${t.id}" aria-label="Excluir">✕</button></div>`)}
